@@ -61,7 +61,7 @@ export function AppLayout({ nav }: { nav: NavItem[] }) {
   return (
     <div className="flex min-h-screen flex-col bg-page">
       {/* Top Navbar: spans across full width, logo always displayed */}
-      <header className="sticky top-0 z-40 flex h-16 items-center justify-between border-b border-line bg-surface px-4 md:px-6">
+      <header className="sticky top-0 z-40 flex h-16 items-center justify-between border-b border-line bg-page px-4 md:px-6">
         <div className="flex items-center gap-3">
           {/* Mobile drawer toggle */}
           <Button
@@ -111,7 +111,7 @@ export function AppLayout({ nav }: { nav: NavItem[] }) {
         {/* Sidebar */}
         <aside
           className={cn(
-            'fixed inset-y-0 left-0 z-50 flex flex-col border-r border-line bg-surface transition-all duration-300 ease-in-out md:sticky md:top-16 md:z-0 md:h-[calc(100vh-4rem)]',
+            'fixed inset-y-0 left-0 z-50 flex flex-col border-r border-line bg-page transition-all duration-300 ease-in-out md:sticky md:top-16 md:z-0 md:h-[calc(100vh-4rem)]',
             menuOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0',
             collapsed ? 'md:w-20' : 'md:w-64',
             'w-64', // mobile drawer width
@@ -138,24 +138,24 @@ export function AppLayout({ nav }: { nav: NavItem[] }) {
                     'group relative flex items-center rounded-xl text-sm font-medium transition-all duration-200',
                     collapsed ? 'justify-center p-2.5' : 'gap-3 px-3.5 py-2.5 pl-4',
                     isActive
-                      ? 'bg-neutral-200/80 font-semibold text-ink shadow-xs'
-                      : 'text-ink-secondary hover:bg-surface-subtle/80 hover:text-ink',
+                      ? 'bg-ink font-semibold text-white shadow-xs'
+                      : 'text-ink-secondary hover:bg-surface-muted hover:text-ink',
                   )
                 }
               >
                 {({ isActive }) => (
                   <>
-                    {/* Active yellow indicator bar on left side */}
+                    {/* Active coral indicator bar on left side */}
                     {isActive && (
                       <span
-                        className="absolute left-1 top-2 bottom-2 w-1.5 rounded-full bg-brand"
+                        className="absolute left-1 top-2 bottom-2 w-1.5 rounded-full bg-coral"
                         aria-hidden
                       />
                     )}
                     <item.icon
                       className={cn(
                         'size-5 shrink-0 transition-colors',
-                        isActive ? 'text-ink' : 'text-ink-secondary group-hover:text-ink',
+                        isActive ? 'text-white' : 'text-ink-secondary group-hover:text-ink',
                       )}
                       aria-hidden
                     />
