@@ -154,7 +154,7 @@ function SessionDetails({ session, role }: { session: Session; role: ViewerRole 
             {formatSessionTime(session.startsAt, session.endsAt)}
           </p>
         </div>
-        <p className="text-lg font-semibold text-ink">{formatPrice(session.price)}</p>
+        <p className="font-display text-lg font-semibold text-ink">{formatPrice(session.price)}</p>
       </Card>
 
       {notice && (

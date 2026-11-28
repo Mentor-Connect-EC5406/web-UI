@@ -44,7 +44,7 @@ export function SessionCard({ session, counterpart, detailsHref, actions }: Sess
             )}
           </div>
         </div>
-        <p className="shrink-0 text-base font-semibold text-ink">{formatPrice(session.price)}</p>
+        <p className="shrink-0 font-display text-base font-semibold text-ink">{formatPrice(session.price)}</p>
       </div>
       {actions && (
         <div className="mt-5 flex flex-wrap items-center gap-3 pt-1">

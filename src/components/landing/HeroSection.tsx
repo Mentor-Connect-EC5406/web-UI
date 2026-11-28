@@ -56,6 +56,7 @@ export function HeroSection({ onLogIn, onGetStarted }: HeroSectionProps) {
       <div className="mx-auto flex w-full max-w-7xl flex-col items-start justify-between gap-12 lg:flex-row lg:items-center">
         {/* Left column: moved to the left side */}
         <div className="max-w-xl lg:max-w-2xl xl:max-w-3xl">
+          <p className="mb-2 font-hand text-2xl font-semibold text-ink/80 sm:text-3xl">Connect. Learn. Grow.</p>
           <h1 className="text-4xl font-extrabold tracking-tight text-ink sm:text-5xl lg:text-[48px] xl:text-[56px] leading-[1.12]">
             <span className="block">Bridge the gap</span>
             <span className="block whitespace-nowrap">between university and</span>
