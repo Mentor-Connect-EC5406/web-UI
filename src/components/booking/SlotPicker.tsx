@@ -64,7 +64,7 @@ export function SlotPicker({ slots, selectedId, onSelect, isPickable, emptyMessa
               onClick={() => setDayChoice(dayKey(day))}
               className={cn(
                 'flex flex-col items-center rounded-xl border py-2 text-xs transition-colors disabled:cursor-not-allowed disabled:border-transparent disabled:text-ink-muted',
-                active ? 'border-ink bg-brand text-ink' : 'border-line bg-surface text-ink hover:border-line-strong',
+                active ? 'border-ink bg-brand text-white' : 'border-line bg-surface text-ink hover:border-line-strong',
               )}
             >
               <span className="font-medium">{format(day, 'EEEEE')}</span>

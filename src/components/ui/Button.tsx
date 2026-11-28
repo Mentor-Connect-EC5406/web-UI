@@ -9,7 +9,7 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        primary: 'bg-brand text-ink hover:bg-brand-hover',
+        primary: 'bg-brand text-white hover:bg-brand-hover',
         secondary: 'border border-line bg-surface text-ink hover:bg-surface-subtle',
         ghost: 'text-ink hover:bg-surface-subtle',
         // destructive action, always behind a confirm dialog

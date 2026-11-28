@@ -6,24 +6,29 @@
   --font-hand: "Caveat", "Segoe Script", cursive;
 
   /* Brand */
-  --color-brand: #f8d24d;
-  --color-brand-hover: #e6c039;
-  --color-brand-soft: #feea94;
+  /* Warm highlight, used sparingly for emphasis words, handwritten labels and bullets */
+  --color-coral: #ff5a3c;
+  --color-coral-deep: #c9341a;
+  --color-ink-soft: #9a9896;
+
+  --color-brand: #111111;
+  --color-brand-hover: #333333;
+  --color-brand-soft: #e2e0dd;
 
   /* Text */
-  --color-ink: #202124;
-  --color-ink-secondary: #5f6368;
-  --color-ink-muted: #747982;
+  --color-ink: #111111;
+  --color-ink-secondary: #55524f;
+  --color-ink-muted: #8a8683;
 
   /* Surfaces */
-  --color-page: #f5f6f8;
+  --color-page: #ecebe9;
   --color-surface: #ffffff;
-  --color-surface-muted: #eceef1;
-  --color-surface-subtle: #f0f1f3;
+  --color-surface-muted: #e2e0dd;
+  --color-surface-subtle: #f3f2f0;
 
   /* Borders */
-  --color-line: #dadde2;
-  --color-line-strong: #bfc4cc;
+  --color-line: #d9d6d2;
+  --color-line-strong: #b8b4af;
 
   /* Secondary accents — use sparingly */
   --color-info: #356ae6;

@@ -10,82 +10,86 @@ const JOURNEY: { icon?: LucideIcon; title: string; text: string }[] = [
 const CARD_ANIMATIONS = ['animate-cascade-1', 'animate-cascade-2', 'animate-cascade-3'];
 const ARROW_ANIMATIONS = ['animate-cascade-arrow-1', 'animate-cascade-arrow-2'];
 
-/** The campus-to-career path, with MentorConnect as the bridge in the middle */
+/** The campus-to-career path, with MentorConnect as the bridge in the middle, on a dark panel */
 function GapBridge() {
   return (
-    <ol aria-label="From university to industry" className="w-full max-w-md space-y-3">
-      {JOURNEY.map((step, i) => (
-        <li key={step.title} className={CARD_ANIMATIONS[i]}>
-          <div className="flex items-center gap-4 rounded-2xl border border-[#e5e7eb] bg-white p-4 shadow-sm transition hover:shadow-md">
-            <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-surface-subtle">
-              {step.icon ? (
-                <step.icon className="size-6 text-ink-secondary" aria-hidden />
-              ) : (
-                <img src="/brand/mentor-cap-mark.png" alt="MentorConnect" className="size-8.5 object-contain" />
-              )}
-            </span>
-            <div>
-              <span className="block font-bold text-ink">{step.title}</span>
-              <span className="block text-sm text-ink-secondary">{step.text}</span>
+    <div className="mx-auto w-full max-w-4xl rounded-[2rem] bg-ink p-6 shadow-xl sm:p-10">
+      <ol aria-label="From university to industry" className="mx-auto w-full max-w-md space-y-3 text-left">
+        {JOURNEY.map((step, i) => (
+          <li key={step.title} className={CARD_ANIMATIONS[i]}>
+            <div className="flex items-center gap-4 rounded-2xl border border-white/10 bg-white/10 p-4 backdrop-blur-sm">
+              <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-white/10">
+                {step.icon ? (
+                  <step.icon className="size-6 text-white/80" aria-hidden />
+                ) : (
+                  <img src="/brand/mentor-cap-mark.png" alt="MentorConnect" className="size-8.5 object-contain" />
+                )}
+              </span>
+              <div>
+                <span className="block font-display font-bold text-white">{step.title}</span>
+                <span className="block text-sm text-white/60">{step.text}</span>
+              </div>
             </div>
-          </div>
-          {i < JOURNEY.length - 1 && (
-            <div className={cn("flex justify-center py-1.5", ARROW_ANIMATIONS[i])}>
-              <ArrowDown className="size-5.5 stroke-[2.5] text-neutral-800" aria-hidden />
-            </div>
-          )}
-        </li>
-      ))}
-    </ol>
+            {i < JOURNEY.length - 1 && (
+              <div className={cn('flex justify-center py-1.5', ARROW_ANIMATIONS[i])}>
+                <ArrowDown className="size-5.5 stroke-[2.5] text-coral" aria-hidden />
+              </div>
+            )}
+          </li>
+        ))}
+      </ol>
+    </div>
   );
 }
 
-/**
- * Hero Section: The university-to-industry gap, matching the home page design.
- * Features a warm brand yellow background, bold typography with left/right spacing,
- * single-line "between university and", and matching border colors on all 3 flowchart cards.
- */
 interface HeroSectionProps {
   onLogIn: () => void;
   onGetStarted: () => void;
 }
 
+/** Centered hero: pill badge, oversized three-tone headline, black and white pill buttons, dark bridge panel */
 export function HeroSection({ onLogIn, onGetStarted }: HeroSectionProps) {
   return (
-    <section className="bg-[#f8d24d] px-6 py-12 sm:px-10 lg:px-14 lg:py-16">
-      <div className="mx-auto flex w-full max-w-7xl flex-col items-start justify-between gap-12 lg:flex-row lg:items-center">
-        {/* Left column: moved to the left side */}
-        <div className="max-w-xl lg:max-w-2xl xl:max-w-3xl">
-          <p className="mb-2 font-hand text-2xl font-semibold text-ink/80 sm:text-3xl">Connect. Learn. Grow.</p>
-          <h1 className="text-4xl font-extrabold tracking-tight text-ink sm:text-5xl lg:text-[48px] xl:text-[56px] leading-[1.12]">
-            <span className="block">Bridge the gap</span>
-            <span className="block whitespace-nowrap">between university and</span>
-            <span className="block">industry</span>
-          </h1>
-          <p className="mt-6 max-w-lg text-base sm:text-lg font-medium text-ink leading-relaxed">
-            Connect with industry professionals to turn academic theory into real-world career confidence.
-          </p>
+    <section className="bg-page px-6 pt-10 pb-16 sm:px-10 lg:px-14 lg:pt-14">
+      <div className="mx-auto flex max-w-6xl flex-col items-center text-center">
+        <span className="inline-flex items-center gap-2 rounded-full bg-ink px-4 py-2 text-sm font-semibold text-white shadow-lg">
+          <span className="size-2 rounded-full bg-emerald-400" aria-hidden /> For undergraduates &amp; fresh graduates
+        </span>
 
-          <div className="mt-8 flex flex-wrap items-center gap-4">
-            <button
-              type="button"
-              onClick={onLogIn}
-              className="inline-flex min-w-[120px] items-center justify-center rounded-full bg-white px-8 py-3 text-base font-semibold text-ink shadow-sm transition hover:bg-neutral-100"
-            >
-              Login
-            </button>
-            <button
-              type="button"
-              onClick={onGetStarted}
-              className="inline-flex min-w-[120px] items-center justify-center rounded-full bg-white px-8 py-3 text-base font-semibold text-ink shadow-sm transition hover:bg-neutral-100"
-            >
-              Get Start
-            </button>
-          </div>
+        <p className="mt-8 font-hand text-2xl text-coral sm:text-3xl">( Connect. Learn. Grow. )</p>
+
+        <h1 className="mt-2 font-display text-5xl leading-[1.02] font-semibold tracking-tighter text-ink sm:text-7xl lg:text-[88px]">
+          <span className="text-ink">Bridge the gap</span>
+          <br />
+          <span className="text-coral">between university</span>
+          <br />
+          <span className="text-ink-soft">and </span>
+          <span className="text-ink">industry.</span>
+        </h1>
+
+        <p className="mt-8 max-w-xl text-base text-ink-secondary sm:text-lg">
+          University teaches the theory. A mentor shows you the path. Get 1:1 guidance on your CV, interviews, projects
+          and first job from people working in the industry.
+        </p>
+
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+          <button
+            type="button"
+            onClick={onGetStarted}
+            className="inline-flex min-w-[150px] items-center justify-center rounded-full bg-ink px-8 py-3.5 text-base font-semibold text-white shadow-lg transition hover:bg-brand-hover"
+          >
+            Get started
+          </button>
+          <button
+            type="button"
+            onClick={onLogIn}
+            className="inline-flex min-w-[150px] items-center justify-center rounded-full bg-white px-8 py-3.5 text-base font-semibold text-ink transition hover:bg-neutral-100"
+          >
+            Login
+          </button>
         </div>
 
-        {/* Right column: moved to the right side */}
-        <div className="flex w-full justify-start lg:w-auto lg:justify-end lg:ml-auto">
+        <div className="mt-14 w-full">
           <GapBridge />
         </div>
       </div>

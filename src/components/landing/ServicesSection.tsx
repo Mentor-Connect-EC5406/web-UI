@@ -58,7 +58,7 @@ function ServiceCard({ service, index, isInView }: { service: Service; index: nu
           <Card className="flex h-full flex-col justify-between rounded-2xl border border-line/60 bg-white p-7 shadow-xs transition hover:shadow-sm">
             <div>
               <div className="flex items-start justify-between gap-3">
-                <span className="flex size-12 items-center justify-center rounded-xl border border-[#e5e7eb] bg-[#f0f2f5]">
+                <span className="flex size-12 items-center justify-center rounded-xl border border-[#d9d6d2] bg-[#ecebe9]">
                   <Icon className="size-6 text-ink" aria-hidden />
                 </span>
                 {!action && (
@@ -72,7 +72,7 @@ function ServiceCard({ service, index, isInView }: { service: Service; index: nu
               <ul className="mt-5 space-y-2.5">
                 {highlights.map((item) => (
                   <li key={item} className="flex items-center gap-2 text-sm text-ink">
-                    <Check className="size-4 shrink-0 text-success" aria-hidden /> {item}
+                    <Check className="size-4 shrink-0 text-coral" aria-hidden /> {item}
                   </li>
                 ))}
               </ul>
@@ -93,7 +93,7 @@ function ServiceCard({ service, index, isInView }: { service: Service; index: nu
         {/* BACK FACE: The opposite side initially shown; flips to front on reach */}
         <div className="absolute inset-0 size-full backface-hidden rotate-y-180">
           <div className="flex h-full w-full flex-col items-center justify-center rounded-2xl border border-line/60 bg-white p-7 text-center shadow-xs">
-            <span className="mb-4 flex size-14 items-center justify-center rounded-2xl border border-[#e5e7eb] bg-[#f0f2f5] shadow-xs">
+            <span className="mb-4 flex size-14 items-center justify-center rounded-2xl border border-[#d9d6d2] bg-[#ecebe9] shadow-xs">
               <img src="/brand/mentor-cap-mark.png" alt="" className="size-9 object-contain" />
             </span>
             <span className="inline-block rounded-full border border-line px-3 py-1 text-xs font-semibold text-ink-muted">
@@ -115,6 +115,7 @@ export function ServicesSection() {
   return (
     <LandingSection
       id="services"
+      eyebrow="What you get"
       title="How MentorConnect helps you"
       subtitle="Three ways to get the guidance you need, whenever you need it."
       className="pt-6 sm:pt-10 lg:pt-14"

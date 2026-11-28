@@ -4,6 +4,7 @@ import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import { HeroSection } from '@/components/landing/HeroSection';
 import { LandingSection } from '@/components/landing/LandingSection';
 import { MentorSearchSection } from '@/components/landing/MentorSearchSection';
+import { Marquee } from '@/components/landing/Marquee';
 import { ServicesSection } from '@/components/landing/ServicesSection';
 import { useInView } from '@/hooks/useInView';
 import { cn } from '@/lib/cn';
@@ -32,11 +33,13 @@ export default function LandingPage() {
     <>
       <HeroSection onLogIn={logIn} onGetStarted={() => signUp()} />
 
+      <Marquee />
+
       <ServicesSection />
 
       <MentorSearchSection />
 
-      <LandingSection id="how-it-works" title="How it works" subtitle="Three steps to your next mentoring session" muted>
+      <LandingSection id="how-it-works" eyebrow="How it works" title="How it works" subtitle="Three steps to your next mentoring session" muted>
         <div ref={stepsRef}>
           <ol className="grid grid-cols-1 gap-8 md:grid-cols-3">
             {STEPS.map((step, i) => (
@@ -75,8 +78,9 @@ export default function LandingPage() {
       {/* White gap separating the two gray sections */}
       <div className="h-14 sm:h-20 lg:h-24 bg-white" aria-hidden="true" />
 
-      <section id="mentor" className="bg-[#f0f2f5] pt-10 pb-12 sm:pt-16 sm:pb-20 lg:pt-20 lg:pb-24 scroll-mt-16">
+      <section id="mentor" className="bg-[#ecebe9] pt-10 pb-12 sm:pt-16 sm:pb-20 lg:pt-20 lg:pb-24 scroll-mt-16">
         <div className="mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
+          <p className="mb-2 font-hand text-2xl text-coral">( For mentors )</p>
           <h2 className="text-3xl font-bold tracking-tight text-ink sm:text-4xl lg:text-[40px]">
             Share your expertise, shape careers
           </h2>
@@ -87,7 +91,7 @@ export default function LandingPage() {
           <ul className="mt-8 flex flex-wrap justify-center gap-x-8 sm:gap-x-12 gap-y-4">
             {MENTOR_BENEFITS.map((benefit) => (
               <li key={benefit} className="flex items-center gap-2.5 sm:gap-3 text-base font-medium text-ink">
-                <CheckCircle2 className="size-5 shrink-0 text-success" aria-hidden /> {benefit}
+                <CheckCircle2 className="size-5 shrink-0 text-coral" aria-hidden /> {benefit}
               </li>
             ))}
           </ul>
@@ -99,7 +103,7 @@ export default function LandingPage() {
             <button
               type="button"
               onClick={() => signUp('MENTOR')}
-              className="inline-flex items-center gap-2 rounded-full bg-brand px-6 py-2.5 text-sm font-semibold text-ink shadow-2xs transition hover:bg-brand-hover"
+              className="inline-flex items-center gap-2 rounded-full bg-brand px-6 py-2.5 text-sm font-semibold text-white shadow-2xs transition hover:bg-brand-hover"
             >
               Become a mentor <ArrowRight className="size-4" />
             </button>
