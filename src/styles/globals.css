@@ -204,3 +204,30 @@
 .animate-bridge-glow {
   animation: bridgeGlow 2.8s ease-in-out infinite;
 }
+
+/* Keyword ribbons: the track holds two identical halves, so moving by -50% loops seamlessly */
+@keyframes marqueeLeft {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marqueeRight {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.animate-marquee-left {
+  animation: marqueeLeft linear infinite;
+}
+
+.animate-marquee-right {
+  animation: marqueeRight linear infinite;
+}
