@@ -173,3 +173,34 @@
 .rotate-y-180 {
   transform: rotateY(180deg);
 }
+
+/* Hero bridge: arrows pulse downward to show the path, the middle card glows softly */
+@keyframes arrowFlow {
+  0%,
+  100% {
+    transform: translateY(-3px);
+    opacity: 0.5;
+  }
+  50% {
+    transform: translateY(4px);
+    opacity: 1;
+  }
+}
+
+@keyframes bridgeGlow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgb(255 90 60 / 0);
+  }
+  50% {
+    box-shadow: 0 0 28px 2px rgb(255 90 60 / 0.35);
+  }
+}
+
+.animate-arrow-flow {
+  animation: arrowFlow 1.6s ease-in-out infinite;
+}
+
+.animate-bridge-glow {
+  animation: bridgeGlow 2.8s ease-in-out infinite;
+}

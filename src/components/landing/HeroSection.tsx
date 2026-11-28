@@ -1,5 +1,6 @@
 import { ArrowDown, Briefcase, GraduationCap, type LucideIcon } from 'lucide-react';
 import { cn } from '@/lib/cn';
+import { useInView } from '@/hooks/useInView';
 
 const JOURNEY: { icon?: LucideIcon; title: string; text: string }[] = [
   { icon: GraduationCap, title: 'University', text: 'Lectures, projects and exams' },
@@ -7,17 +8,27 @@ const JOURNEY: { icon?: LucideIcon; title: string; text: string }[] = [
   { icon: Briefcase, title: 'Industry', text: 'Real teams, real deadlines, real expectations' },
 ];
 
-const CARD_ANIMATIONS = ['animate-cascade-1', 'animate-cascade-2', 'animate-cascade-3'];
-const ARROW_ANIMATIONS = ['animate-cascade-arrow-1', 'animate-cascade-arrow-2'];
-
 /** The campus-to-career path, with MentorConnect as the bridge in the middle, on a dark panel */
 function GapBridge() {
+  const { ref, isInView } = useInView({ threshold: 0.25 });
   return (
-    <div className="mx-auto w-full max-w-4xl rounded-[2rem] bg-ink p-6 shadow-xl sm:p-10">
+    <div ref={ref} className="mx-auto w-full max-w-4xl rounded-[2rem] bg-ink p-6 shadow-xl sm:p-10">
       <ol aria-label="From university to industry" className="mx-auto w-full max-w-md space-y-3 text-left">
         {JOURNEY.map((step, i) => (
-          <li key={step.title} className={CARD_ANIMATIONS[i]}>
-            <div className="flex items-center gap-4 rounded-2xl border border-white/10 bg-white/10 p-4 backdrop-blur-sm">
+          <li
+            key={step.title}
+            className={cn(
+              'transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]',
+              isInView ? 'translate-y-0 opacity-100' : '-translate-y-6 opacity-0',
+            )}
+            style={{ transitionDelay: `${i * 350}ms` }}
+          >
+            <div
+              className={cn(
+                'flex items-center gap-4 rounded-2xl border border-white/10 bg-white/10 p-4 backdrop-blur-sm transition duration-300 hover:-translate-y-0.5 hover:border-coral/50 hover:bg-white/15',
+                i === 1 && 'animate-bridge-glow',
+              )}
+            >
               <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-white/10">
                 {step.icon ? (
                   <step.icon className="size-6 text-white/80" aria-hidden />
@@ -31,8 +42,15 @@ function GapBridge() {
               </div>
             </div>
             {i < JOURNEY.length - 1 && (
-              <div className={cn('flex justify-center py-1.5', ARROW_ANIMATIONS[i])}>
-                <ArrowDown className="size-5.5 stroke-[2.5] text-coral" aria-hidden />
+              <div
+                className={cn('flex justify-center py-1.5 transition-opacity duration-500', isInView ? 'opacity-100' : 'opacity-0')}
+                style={{ transitionDelay: `${i * 350 + 500}ms` }}
+              >
+                <ArrowDown
+                  className="size-5.5 animate-arrow-flow stroke-[2.5] text-coral"
+                  style={{ animationDelay: `${i * 300}ms` }}
+                  aria-hidden
+                />
               </div>
             )}
           </li>
