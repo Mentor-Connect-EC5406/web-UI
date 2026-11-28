@@ -1,37 +1,19 @@
-const TOP = ['Learn', 'Ask', 'Practise', 'Get hired'];
-const BOTTOM = ['Project feedback', 'CV reviews', 'Mock interviews', 'LinkedIn'];
+const WORDS = ['Learn', 'Ask', 'Practise', 'Get hired', 'CV reviews', 'Mock interviews', 'Project feedback', 'LinkedIn'];
 
-interface StripProps {
-  words: string[];
-  className: string;
-  /** Which way the letters travel */
-  direction: 'left' | 'right';
-  seconds: number;
-}
+// the track holds two identical halves and slides by exactly one half, so the loop never jumps;
+// each half is long enough to fill very wide screens
+const HALF = Array.from({ length: 3 }, () => WORDS.map((w) => `${w} —`).join(' ')).join(' ') + ' ';
 
-function Strip({ words, className, direction, seconds }: StripProps) {
-  const line = words.map((w) => `${w} —`).join(' ') + ' ';
-  // the track holds two identical halves and slides by exactly one half, so the loop never jumps
-  const half = line.repeat(4);
-  return (
-    <div className={`absolute inset-x-[-5%] overflow-hidden py-3 shadow-lg ${className}`}>
-      <div
-        className={`flex w-max whitespace-nowrap ${direction === 'left' ? 'animate-marquee-left' : 'animate-marquee-right'}`}
-        style={{ animationDuration: `${seconds}s` }}
-      >
-        <p className="font-display text-lg font-semibold text-white sm:text-xl">{half}</p>
-        <p className="font-display text-lg font-semibold text-white sm:text-xl">{half}</p>
-      </div>
-    </div>
-  );
-}
-
-/** Two crossed ribbons of keywords whose letters scroll in opposite directions, a divider under the hero */
+/** One full-width ribbon of keywords whose letters scroll left, a divider under the hero */
 export function Marquee() {
   return (
-    <div aria-hidden className="relative h-44 overflow-hidden bg-page sm:h-52">
-      <Strip words={BOTTOM} direction="right" seconds={38} className="top-16 -rotate-3 bg-coral sm:top-20" />
-      <Strip words={TOP} direction="left" seconds={32} className="top-14 rotate-2 bg-ink sm:top-18" />
+    <div aria-hidden className="overflow-hidden bg-page py-8 sm:py-12">
+      <div className="w-full bg-ink py-6 shadow-lg sm:py-9">
+        <div className="flex w-max animate-marquee-left whitespace-nowrap" style={{ animationDuration: '45s' }}>
+          <p className="font-display text-2xl font-semibold text-white sm:text-4xl">{HALF}</p>
+          <p className="font-display text-2xl font-semibold text-white sm:text-4xl">{HALF}</p>
+        </div>
+      </div>
     </div>
   );
 }
