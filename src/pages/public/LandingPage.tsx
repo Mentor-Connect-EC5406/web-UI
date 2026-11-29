@@ -4,6 +4,7 @@ import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import { HeroSection } from '@/components/landing/HeroSection';
 import { LandingSection } from '@/components/landing/LandingSection';
 import { MentorSearchSection } from '@/components/landing/MentorSearchSection';
+import { CrossedMarquee } from '@/components/landing/CrossedMarquee';
 import { Marquee } from '@/components/landing/Marquee';
 import { WordMarquee } from '@/components/landing/WordMarquee';
 import { ServicesSection } from '@/components/landing/ServicesSection';
@@ -84,6 +85,8 @@ export default function LandingPage() {
 
       {/* White gap separating the two gray sections */}
       <div className="h-14 sm:h-20 lg:h-24 bg-white" aria-hidden="true" />
+
+      <CrossedMarquee />
 
       <section id="mentor" className="bg-[#ecebe9] pt-10 pb-12 sm:pt-16 sm:pb-20 lg:pt-20 lg:pb-24 scroll-mt-16">
         <div className="mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
