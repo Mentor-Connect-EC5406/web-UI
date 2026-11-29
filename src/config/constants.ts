@@ -67,3 +67,6 @@ export const NOTIFICATION_PAGE_SIZE = 20;
 // the api has no push channel yet, so the bell polls
 export const NOTIFICATION_POLL_MS = 60_000;
 export const GOAL_TITLE_MAX_LENGTH = 100;
+
+// highest price per session a mentor can set, guards against typos with extra zeros
+export const MAX_SESSION_PRICE = 100_000;
