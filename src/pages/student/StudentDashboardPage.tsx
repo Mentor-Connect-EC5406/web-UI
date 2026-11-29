@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, Bookmark, Calendar, CalendarCheck, Target } from 'lucide-react';
-import type { Session } from '@/types';
+import { ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { Card, CardBody, CardHeader } from '@/components/ui/Card';
 import { Progress } from '@/components/ui/Progress';
@@ -9,7 +8,6 @@ import { AsyncContent } from '@/components/common/AsyncContent';
 import { ListSkeleton } from '@/components/common/ListSkeleton';
 import { PageHeader } from '@/components/common/PageHeader';
 import { PersonRow } from '@/components/common/PersonRow';
-
 import { RatingStars } from '@/components/common/RatingStars';
 import { StatCard } from '@/components/common/StatCard';
 import { SessionCard } from '@/components/booking/SessionCard';
@@ -17,11 +15,10 @@ import { useSession } from '@/auth/session';
 import { useGoals } from '@/data/goals';
 import { useMentors, useSavedMentors } from '@/data/mentors';
 import { useStudentSessions } from '@/data/sessions';
+import { isUpcoming, joinState, sortByStart } from '@/lib/sessions';
 import { firstName } from '@/lib/format';
 import { EMPTY_FILTERS } from '@/lib/mentorFilters';
 import { paths } from '@/app/paths';
-
-const isUpcoming = (s: Session) => s.status === 'CONFIRMED' || s.status === 'PENDING';
 
 // shows upcoming sessions, goals progress and recommended mentors
 export default function StudentDashboardPage() {
@@ -43,10 +40,10 @@ export default function StudentDashboardPage() {
       <AsyncContent query={sessions} loading={<Skeleton className="h-24" />}>
         {(list) => (
           <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-            <StatCard label="Upcoming sessions" value={upcoming.length} icon={Calendar} />
-            <StatCard label="Completed sessions" value={list.filter((s) => s.status === 'COMPLETED').length} icon={CalendarCheck} />
-            <StatCard label="Active goals" value={goals.data?.length ?? '–'} icon={Target} />
-            <StatCard label="Saved mentors" value={saved.data?.length ?? '–'} icon={Bookmark} />
+            <StatCard label="Upcoming sessions" value={upcoming.length} className="animate-card-down [animation-delay:0.04s]" />
+            <StatCard label="Completed sessions" value={list.filter((s) => s.status === 'COMPLETED').length} className="animate-card-up [animation-delay:0.10s]" />
+            <StatCard label="Active goals" value={goals.data?.length ?? '–'} className="animate-card-down [animation-delay:0.16s]" />
+            <StatCard label="Saved mentors" value={saved.data?.length ?? '–'} className="animate-card-up [animation-delay:0.22s]" />
           </div>
         )}
       </AsyncContent>
@@ -57,14 +54,20 @@ export default function StudentDashboardPage() {
             <h2 id="next-session" className="mb-3 text-lg font-semibold text-ink">Next session</h2>
             <AsyncContent query={sessions} loading={<ListSkeleton rows={1} rowClassName="h-28" />}>
               {(list) => {
-                const next = list.find(isUpcoming);
+                const next = sortByStart(list.filter(isUpcoming))[0];
                 return next ? (
                   <SessionCard
                     session={next}
                     counterpart="mentor"
-                    actions={next.meetingUrl && (
-                      <Button asChild size="sm"><a href={next.meetingUrl} target="_blank" rel="noreferrer">Join session</a></Button>
-                    )}
+                    detailsHref={paths.student.session(next.id)}
+                    actions={
+                      <>
+                        {joinState(next) === 'open' && next.meetingUrl && (
+                          <Button asChild size="sm"><a href={next.meetingUrl} target="_blank" rel="noreferrer">Join session</a></Button>
+                        )}
+                        <Button asChild size="sm" variant="secondary"><Link to={paths.student.session(next.id)}>View details</Link></Button>
+                      </>
+                    }
                   />
                 ) : (
                   <Card className="p-6 text-sm text-ink-secondary">No upcoming sessions. Find a mentor to book your first one.</Card>

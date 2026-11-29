@@ -1,20 +1,22 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { AlertCircle, Briefcase, GraduationCap } from 'lucide-react';
+import { AlertCircle } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { useSession } from '@/auth/session';
-import { USE_MOCKS } from '@/config/env';
 import { paths } from '@/app/paths';
 
+// log in hands off to asgardeo
 export default function LoginPage() {
   const signIn = useSession((s) => s.signIn);
-  const signInAs = useSession((s) => s.signInAs);
+  const signOut = useSession((s) => s.signOut);
   const error = useSession((s) => s.error);
+  const checking = useSession((s) => s.status === 'loading');
   const [leaving, setLeaving] = useState(false);
 
   function handleSignIn() {
-    if (!USE_MOCKS) setLeaving(true);
+    // asgardeo takes over the page, the spinner covers the short wait before it does
+    setLeaving(true);
     signIn();
   }
 
@@ -26,7 +28,7 @@ export default function LoginPage() {
       </div>
 
       {error && (
-        <div className="mb-4 flex items-start gap-2 rounded-xl bg-accent-soft p-3 text-xs text-accent">
+        <div role="alert" className="mb-4 flex items-start gap-2 rounded-xl bg-accent-soft p-3 text-xs text-accent">
           <AlertCircle className="mt-0.5 size-4 shrink-0" aria-hidden />
           <span>{error}</span>
         </div>
@@ -34,12 +36,16 @@ export default function LoginPage() {
 
       <Button
         size="lg"
-        loading={leaving}
+        loading={checking || (leaving && !error)}
         className="w-full font-semibold transition-all duration-300 ease-out hover:scale-[1.01]"
         onClick={handleSignIn}
       >
-        Log in
+        {error ? 'Try again' : 'Log in'}
       </Button>
+      {/* signing out of asgardeo is the only way to switch to another account after a failed sign in */}
+      {error && (
+        <Button size="lg" variant="secondary" className="mt-3 w-full" onClick={signOut}>Sign out and use another account</Button>
+      )}
       <p className="mt-3 text-center text-xs text-ink-muted">Secure sign-in with Asgardeo</p>
 
       <p className="mt-8 text-center text-sm text-ink-secondary">
@@ -48,20 +54,6 @@ export default function LoginPage() {
           Create an account
         </Link>
       </p>
-
-      {USE_MOCKS && (
-        <div className="mt-8 border-t border-line pt-6">
-          <p className="mb-3 text-center text-xs text-ink-muted">Demo mode: preview an account without signing in</p>
-          <div className="grid grid-cols-2 gap-3">
-            <Button variant="secondary" size="sm" onClick={() => signInAs('STUDENT')}>
-              <GraduationCap /> Student
-            </Button>
-            <Button variant="secondary" size="sm" onClick={() => signInAs('MENTOR')}>
-              <Briefcase /> Mentor
-            </Button>
-          </div>
-        </div>
-      )}
     </Card>
   );
 }
