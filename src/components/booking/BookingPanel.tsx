@@ -124,7 +124,10 @@ export function BookingPanel({ mentor, slots, onBook, onPayWithPayhere, blocked,
           </FormField>
         </div>
         {onPayWithPayhere && mentor.hourlyRate > 0 && selected && (
-          <div className="mt-4">
+          <div className="mt-4 space-y-2">
+            <p className="rounded-xl bg-surface-subtle p-3 text-xs text-ink-secondary">
+              Refund policy: Full refund available if cancelled at least {CANCELLATION_WINDOW_HOURS} hours before the session start, or if the mentor declines.
+            </p>
             <Button
               type="button"
               variant="secondary"

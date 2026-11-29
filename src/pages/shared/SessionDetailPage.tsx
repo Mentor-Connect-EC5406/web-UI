@@ -1,8 +1,10 @@
 import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { ArrowLeft, Calendar, CheckCircle2 } from 'lucide-react';
+import { ArrowLeft, Calendar, CheckCircle2, CreditCard, RotateCcw } from 'lucide-react';
 import type { Session, SessionTask, SessionTaskType } from '@/types';
 import { Avatar } from '@/components/ui/Avatar';
+import { Badge } from '@/components/ui/Badge';
+import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { AsyncContent } from '@/components/common/AsyncContent';
 import { ListSkeleton } from '@/components/common/ListSkeleton';
@@ -18,6 +20,8 @@ import { TaskDialog } from '@/components/sessions/TaskDialog';
 import { useSession } from '@/auth/session';
 import { useMentorSlots, useMySlots } from '@/data/mentors';
 import { useStartConversation } from '@/data/messages';
+import { useBookingPayment, useCreatePayhereCheckout } from '@/data/payments';
+import { useBookingRefund, useRequestRefund } from '@/data/refunds';
 import { useCreateSessionTask, useDeleteSessionTask, useSessionTasks, useUpdateSessionTask } from '@/data/sessionTasks';
 import {
   useCancelSession,
@@ -30,6 +34,7 @@ import {
 } from '@/data/sessions';
 import { isFeatureOn } from '@/config/features';
 import { formatPrice, formatSessionTime } from '@/lib/format';
+import { submitPayhereCheckout } from '@/lib/payhere';
 import { paths } from '@/app/paths';
 
 type ViewerRole = 'STUDENT' | 'MENTOR';
@@ -103,6 +108,96 @@ function PlanSection({ session, role }: { session: Session; role: ViewerRole }) 
   );
 }
 
+function PaymentAndRefundCard({ session }: { session: Session }) {
+  const paymentQuery = useBookingPayment(session.id);
+  const refundQuery = useBookingRefund(session.id);
+  const payhere = useCreatePayhereCheckout();
+  const requestRefund = useRequestRefund();
+  const [refundOpen, setRefundOpen] = useState(false);
+
+  if (session.price <= 0) return null;
+
+  const payment = paymentQuery.data;
+  const refund = refundQuery.data;
+  const canPay = session.status === 'PENDING' && (!payment || payment.status === 'PENDING' || payment.status === 'FAILED');
+  const canRefund = payment?.status === 'PAID' && (!refund || refund.status === 'REJECTED' || refund.status === 'FAILED');
+
+  async function handlePay() {
+    const checkout = await payhere.mutateAsync({
+      bookingId: session.id,
+      returnUrl: window.location.href,
+      cancelUrl: window.location.href,
+    });
+    submitPayhereCheckout(checkout);
+  }
+
+  return (
+    <Card className="p-5 space-y-3">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex items-center gap-2">
+          <CreditCard className="size-4 text-ink-secondary" aria-hidden />
+          <h2 className="text-sm font-semibold text-ink">Payment & Refund</h2>
+        </div>
+        {payment ? (
+          <Badge tone={payment.status === 'PAID' ? 'success' : payment.status === 'REFUNDED' ? 'info' : 'accent'}>
+            {payment.status}
+          </Badge>
+        ) : (
+          <Badge tone="neutral">UNPAID</Badge>
+        )}
+      </div>
+
+      {payment?.orderId && (
+        <p className="text-xs text-ink-secondary">Order ID: {payment.orderId}</p>
+      )}
+
+      {refund && (
+        <div className="rounded-xl bg-surface-subtle p-3 text-xs space-y-1">
+          <p className="font-medium text-ink">Refund status: {refund.status}</p>
+          {refund.reason && <p className="text-ink-secondary">Reason: {refund.reason}</p>}
+          {refund.adminNote && <p className="text-ink-secondary">Note: {refund.adminNote}</p>}
+        </div>
+      )}
+
+      {(payhere.error || requestRefund.error) && (
+        <p role="alert" className="text-xs text-accent">{(payhere.error ?? requestRefund.error)?.message}</p>
+      )}
+
+      <div className="flex flex-wrap gap-2">
+        {canPay && (
+          <Button type="button" size="sm" onClick={() => void handlePay()} disabled={payhere.isPending}>
+            <CreditCard className="size-4" aria-hidden />
+            {payhere.isPending ? 'Opening PayHere...' : `Pay ${formatPrice(session.price)} with PayHere`}
+          </Button>
+        )}
+        {canRefund && (
+          <Button type="button" size="sm" variant="secondary" onClick={() => { requestRefund.reset(); setRefundOpen(true); }}>
+            <RotateCcw className="size-4" aria-hidden />
+            Request refund
+          </Button>
+        )}
+      </div>
+
+      {refundOpen && (
+        <ReasonDialog
+          title="Request a refund"
+          description="Tell us why you are requesting a refund for this session. Your request will be reviewed according to our refund policy."
+          confirmLabel="Submit refund request"
+          loading={requestRefund.isPending}
+          error={requestRefund.error?.message}
+          onClose={() => setRefundOpen(false)}
+          onConfirm={(reason) =>
+            requestRefund.mutate(
+              { bookingId: session.id, reason: reason || 'Session cancelled' },
+              { onSuccess: () => setRefundOpen(false) },
+            )
+          }
+        />
+      )}
+    </Card>
+  );
+}
+
 type OpenDialog = 'cancel' | 'decline' | 'move' | 'review' | 'link' | null;
 
 function SessionDetails({ session, role }: { session: Session; role: ViewerRole }) {
@@ -167,6 +262,7 @@ function SessionDetails({ session, role }: { session: Session; role: ViewerRole 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <div className="space-y-6 lg:col-span-2">
           <MeetingCard session={session} onEditLink={isFeatureOn('meetingLinkEdit') ? () => open('link') : undefined} />
+          {student && <PaymentAndRefundCard session={session} />}
           {isFeatureOn('sessionTasks') && <PlanSection session={session} role={role} />}
         </div>
         <SessionActions

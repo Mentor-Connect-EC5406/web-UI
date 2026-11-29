@@ -164,7 +164,7 @@ export default function MentorProfilePage({ backPath }: MentorProfilePageProps) 
   const payhere = useCreatePayhereCheckout();
   const { logIn } = useAuthRedirect();
 
-  async function startPayhere(input: { slotId?: string; mentorId?: string; topic?: string }) {
+  async function startPayhere(input: { slotId?: string; topic?: string }) {
     if (!user) {
       logIn();
       return;
@@ -175,6 +175,10 @@ export default function MentorProfilePage({ backPath }: MentorProfilePageProps) 
       cancelUrl: window.location.href,
     });
     submitPayhereCheckout(checkout);
+  }
+
+  function scrollToBooking() {
+    document.getElementById('book')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   return (
@@ -194,7 +198,7 @@ export default function MentorProfilePage({ backPath }: MentorProfilePageProps) 
               canPay={!user || user.role === 'STUDENT'}
               paying={payhere.isPending}
               payError={payhere.error?.message ?? null}
-              onPayWithPayhere={() => void startPayhere({ mentorId: mentor.id })}
+              onPayWithPayhere={scrollToBooking}
             />
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
               <div className="lg:col-span-2">
