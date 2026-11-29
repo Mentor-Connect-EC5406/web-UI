@@ -7,9 +7,11 @@ import { BrandLogo } from '@/components/common/BrandLogo';
 import { NotificationBell } from '@/components/messages/NotificationBell';
 import { useSession } from '@/auth/session';
 import { useConversations } from '@/data/messages';
+import { useMarkAllNotificationsRead, useMarkNotificationRead, useNotifications } from '@/data/notifications';
 import { NOTIFICATION_PREVIEW_COUNT } from '@/config/constants';
 import { paths } from '@/app/paths';
 import { cn } from '@/lib/cn';
+import { notificationHref } from '@/lib/notifications';
 import type { NavItem } from '@/app/routes/types';
 import { PageOutlet } from './PageOutlet';
 
@@ -18,15 +20,24 @@ const roleLabel = { STUDENT: 'Student', MENTOR: 'Mentor', ADMIN: 'Admin' } as co
 // admins have no inbox so they get no bell
 const inboxPaths = { STUDENT: paths.student, MENTOR: paths.mentorArea } as const;
 
-function HeaderNotifications({ userId, inbox }: { userId: string; inbox: (typeof inboxPaths)[keyof typeof inboxPaths] }) {
+function HeaderNotifications({ userId, role }: { userId: string; role: keyof typeof inboxPaths }) {
   const conversations = useConversations(userId);
+  const notifications = useNotifications();
+  const markRead = useMarkNotificationRead();
+  const markAllRead = useMarkAllNotificationsRead();
+  const inbox = inboxPaths[role];
   return (
     <NotificationBell
+      notifications={notifications.data}
       conversations={conversations.data?.slice(0, NOTIFICATION_PREVIEW_COUNT)}
-      unread={conversations.data?.reduce((sum, c) => sum + c.unreadCount, 0) ?? 0}
+      unreadMessages={conversations.data?.reduce((sum, c) => sum + c.unreadCount, 0) ?? 0}
       currentUserId={userId}
+      notificationHref={(n) => notificationHref(n.topic, role)}
       conversationHref={inbox.conversation}
-      allHref={inbox.messages}
+      allMessagesHref={inbox.messages}
+      onOpenNotification={(n) => markRead.mutate(n.id)}
+      onMarkAllRead={() => markAllRead.mutate()}
+      markingAll={markAllRead.isPending}
     />
   );
 }
@@ -50,7 +61,7 @@ export function AppLayout({ nav }: { nav: NavItem[] }) {
   return (
     <div className="flex min-h-screen flex-col bg-page">
       {/* Top Navbar: spans across full width, logo always displayed */}
-      <header className="sticky top-0 z-40 flex h-16 items-center justify-between border-b border-line bg-surface px-4 md:px-6">
+      <header className="sticky top-0 z-40 flex h-16 items-center justify-between border-b border-line bg-page px-4 md:px-6">
         <div className="flex items-center gap-3">
           {/* Mobile drawer toggle */}
           <Button
@@ -83,7 +94,7 @@ export function AppLayout({ nav }: { nav: NavItem[] }) {
 
         {/* Right side user info & notifications */}
         <div className="flex items-center gap-3">
-          {user.role !== 'ADMIN' && <HeaderNotifications userId={user.id} inbox={inboxPaths[user.role]} />}
+          {user.role !== 'ADMIN' && <HeaderNotifications userId={user.id} role={user.role} />}
           <div className="hidden text-right sm:block">
             <p className="text-sm font-medium text-ink">{user.name}</p>
             <p className="text-xs text-ink-muted">{roleLabel[user.role]}</p>
@@ -100,7 +111,7 @@ export function AppLayout({ nav }: { nav: NavItem[] }) {
         {/* Sidebar */}
         <aside
           className={cn(
-            'fixed inset-y-0 left-0 z-50 flex flex-col border-r border-line bg-surface transition-all duration-300 ease-in-out md:sticky md:top-16 md:z-0 md:h-[calc(100vh-4rem)]',
+            'fixed inset-y-0 left-0 z-50 flex flex-col border-r border-line bg-page transition-all duration-300 ease-in-out md:sticky md:top-16 md:z-0 md:h-[calc(100vh-4rem)]',
             menuOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0',
             collapsed ? 'md:w-20' : 'md:w-64',
             'w-64', // mobile drawer width
@@ -127,24 +138,24 @@ export function AppLayout({ nav }: { nav: NavItem[] }) {
                     'group relative flex items-center rounded-xl text-sm font-medium transition-all duration-200',
                     collapsed ? 'justify-center p-2.5' : 'gap-3 px-3.5 py-2.5 pl-4',
                     isActive
-                      ? 'bg-neutral-200/80 font-semibold text-ink shadow-xs'
-                      : 'text-ink-secondary hover:bg-surface-subtle/80 hover:text-ink',
+                      ? 'bg-ink font-semibold text-white shadow-xs'
+                      : 'text-ink-secondary hover:bg-surface-muted hover:text-ink',
                   )
                 }
               >
                 {({ isActive }) => (
                   <>
-                    {/* Active yellow indicator bar on left side */}
+                    {/* Active coral indicator bar on left side */}
                     {isActive && (
                       <span
-                        className="absolute left-1 top-2 bottom-2 w-1.5 rounded-full bg-brand"
+                        className="absolute left-1 top-2 bottom-2 w-1.5 rounded-full bg-coral"
                         aria-hidden
                       />
                     )}
                     <item.icon
                       className={cn(
                         'size-5 shrink-0 transition-colors',
-                        isActive ? 'text-ink' : 'text-ink-secondary group-hover:text-ink',
+                        isActive ? 'text-white' : 'text-ink-secondary group-hover:text-ink',
                       )}
                       aria-hidden
                     />

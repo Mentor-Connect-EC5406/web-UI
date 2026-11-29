@@ -60,7 +60,7 @@ function Navbar() {
     <header
       className={cn(
         'sticky top-0 z-40 transition-colors',
-        isLanding ? 'bg-brand border-b border-black/15' : 'bg-surface border-b border-line'
+        isLanding ? 'bg-page' : 'bg-surface border-b border-line'
       )}
     >
       <div
@@ -76,7 +76,7 @@ function Navbar() {
         </div>
 
         {isLanding ? (
-          <nav aria-label="Main" className="flex items-center gap-5 sm:gap-8 lg:gap-10 text-sm sm:text-base font-bold text-ink">
+          <nav aria-label="Main" className="flex items-center gap-5 sm:gap-8 lg:gap-10 text-sm sm:text-base font-medium text-ink-secondary">
             {LANDING_NAV.map((item) => (
               <a
                 key={item.label}
@@ -85,7 +85,7 @@ function Navbar() {
                   e.preventDefault();
                   handleLandingScroll(item.targetId);
                 }}
-                className="inline-block cursor-pointer text-ink transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-110 hover:text-ink active:scale-95 select-none"
+                className="inline-block cursor-pointer text-ink-secondary transition-colors duration-200 hover:text-ink select-none"
               >
                 {item.label}
               </a>
@@ -128,7 +128,7 @@ function Navbar() {
 
 function Footer() {
   return (
-    <footer id="about-us" className="border-t border-black/10 bg-brand text-ink py-12 scroll-mt-16">
+    <footer id="about-us" className="border-t border-line bg-surface-muted text-ink py-12 scroll-mt-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-3 items-start">
           {/* Col 1: Brand & tagline */}

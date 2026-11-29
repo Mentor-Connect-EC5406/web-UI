@@ -18,7 +18,7 @@ export function StatCard({ label, value, hint, className }: StatCardProps) {
       <p className="text-sm font-medium text-ink-secondary transition-colors duration-200 group-hover:text-ink">
         {label}
       </p>
-      <p className="mt-1 text-3xl font-bold tracking-tight text-ink">
+      <p className="mt-1 font-display text-3xl font-bold tracking-tight text-ink">
         {value}
       </p>
       {hint && <p className="mt-1 text-xs text-ink-muted">{hint}</p>}
