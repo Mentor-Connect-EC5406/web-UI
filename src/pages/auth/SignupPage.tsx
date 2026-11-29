@@ -1,27 +1,24 @@
 import { useState } from 'react';
-import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { useSession } from '@/auth/session';
-import { USE_MOCKS } from '@/config/env';
 import { paths } from '@/app/paths';
 
-// sign up hands off to asgardeo where people choose create account, demo mode creates an account directly
+// sign up hands off to asgardeo where people choose create account
 export default function SignupPage() {
   const signUp = useSession((s) => s.signUp);
-  const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const isMentor = searchParams.get('role') === 'mentor';
   const [leaving, setLeaving] = useState(false);
 
   function handleSignUp() {
+    setLeaving(true);
     signUp(isMentor ? 'MENTOR' : undefined);
-    if (USE_MOCKS) navigate(isMentor ? `${paths.onboarding}?role=mentor` : paths.onboarding);
-    else setLeaving(true);
   }
 
   return (
-    <Card className="p-8">
+    <Card className="p-8 shadow-sm">
       <div className="mb-8 text-center">
         <h1 className="text-2xl font-semibold text-ink">
           {isMentor ? 'Mentor Registration' : 'Join MentorConnect'}
@@ -33,14 +30,21 @@ export default function SignupPage() {
         </p>
       </div>
 
-      <Button size="lg" className="w-full" onClick={handleSignUp} loading={leaving}>
+      <Button
+        size="lg"
+        loading={leaving}
+        className="w-full font-semibold transition-all duration-300 ease-out hover:scale-[1.01]"
+        onClick={handleSignUp}
+      >
         {isMentor ? 'Register as a mentor' : 'Sign up'}
       </Button>
       <p className="mt-3 text-center text-xs text-ink-muted">Secure sign-up with Asgardeo</p>
 
       <p className="mt-8 text-center text-sm text-ink-secondary">
         Already have an account?{' '}
-        <Link to={paths.login} className="font-semibold text-ink hover:underline">Log in</Link>
+        <Link to={paths.login} className="font-semibold text-ink hover:underline">
+          Log in
+        </Link>
       </p>
     </Card>
   );
