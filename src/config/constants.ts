@@ -78,3 +78,5 @@ export const MEETING_LINK_POLL_MS = 15_000;
 // PayHere tells the api about a payment a few seconds after the student is sent back
 export const PAYMENT_CONFIRM_POLL_MS = 3_000;
 export const PAYMENT_CONFIRM_MAX_CHECKS = 20;
+// highest price per session a mentor can set, guards against typos with extra zeros
+export const MAX_SESSION_PRICE = 100_000;

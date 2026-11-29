@@ -23,7 +23,7 @@ import { useBookSession } from '@/data/sessions';
 import { useCreatePayhereCheckout } from '@/data/payments';
 import { isFeatureOn } from '@/config/features';
 import { paths } from '@/app/paths';
-import { formatPrice } from '@/lib/format';
+import { formatPrice, sessionLengthLabel } from '@/lib/format';
 import { INVITE_SLOT_PARAM } from '@/lib/invitations';
 import { returnToSession, submitPayhereCheckout } from '@/lib/payhere';
 import { useAuthRedirect } from '@/auth/useAuthRedirect';
@@ -46,6 +46,7 @@ function ProfileHeader({
   payError: string | null;
   onPayWithPayhere: () => void;
 }) {
+  const role = [mentor.title, mentor.organization].filter(Boolean).join(' · ');
   return (
     <Card className="mb-6 flex flex-col gap-6 p-6 md:flex-row md:items-start">
       <Avatar name={mentor.name} src={mentor.avatarUrl} size="xl" />
@@ -67,17 +68,18 @@ function ProfileHeader({
         )}
         {mentor.headline && <p className="mt-1 text-ink">{mentor.headline}</p>}
         <p className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-ink-secondary">
-          <span className="flex items-center gap-1.5"><Briefcase className="size-4" aria-hidden /> {mentor.title} · {mentor.organization}</span>
+          {role && <span className="flex items-center gap-1.5"><Briefcase className="size-4" aria-hidden /> {role}</span>}
           {mentor.location && <span className="flex items-center gap-1.5 text-sm"><MapPin className="size-4" aria-hidden /> {mentor.location}</span>}
         </p>
         <div className="mt-2"><LinkList links={mentor.links} /></div>
         <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
-
-          <span className="text-ink-secondary">{mentor.experienceYears} years experience</span>
-          <span className="font-display font-semibold text-ink">{formatPrice(mentor.hourlyRate)} / hr</span>
+          <span className="text-ink-secondary">{mentor.experienceYears} {mentor.experienceYears === 1 ? 'year' : 'years'} experience</span>
+          <span className="font-display font-semibold text-ink">
+            {mentor.hourlyRate > 0 ? `${formatPrice(mentor.hourlyRate)} per ${sessionLengthLabel()} session` : 'Free sessions'}
+          </span>
         </div>
         <div className="mt-3 flex flex-wrap gap-1.5">
-          <Badge tone="info">{mentor.industry}</Badge>
+          {mentor.industry && <Badge tone="info">{mentor.industry}</Badge>}
           {mentor.skills.map((skill) => <Badge key={skill}>{skill}</Badge>)}
         </div>
       </div>
@@ -211,7 +213,11 @@ export default function MentorProfilePage({ backPath }: MentorProfilePageProps) 
                   </TabsList>
                   <TabsContent value="about" className="space-y-6">
                     <Card className="p-6">
-                      <p className="text-sm leading-relaxed whitespace-pre-line text-ink">{mentor.bio}</p>
+                      {mentor.bio ? (
+                        <p className="text-sm leading-relaxed whitespace-pre-line text-ink">{mentor.bio}</p>
+                      ) : (
+                        <p className="text-sm text-ink-secondary">{mentor.name} has not written an introduction yet.</p>
+                      )}
                     </Card>
                     <ProfileExtrasSections extras={mentor} />
                   </TabsContent>
