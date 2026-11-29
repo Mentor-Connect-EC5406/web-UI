@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { Calendar, CheckCircle2 } from 'lucide-react';
+import { Calendar, CheckCircle2, CreditCard } from 'lucide-react';
 import type { Mentor, Slot } from '@/types';
 import { Button } from '@/components/ui/Button';
 import { Card, CardBody, CardHeader } from '@/components/ui/Card';
@@ -17,6 +17,8 @@ interface BookingPanelProps {
   slots: Slot[];
   // the panel manages its own progress success and failure states around this call
   onBook: (slot: Slot, topic: string) => Promise<unknown>;
+  // optional PayHere checkout handler for paid sessions
+  onPayWithPayhere?: (slot: Slot, topic: string) => Promise<unknown>;
   // replaces the book button when the viewer cannot book, e.g. signed out or not a student
   blocked?: ReactNode;
   // where the booked session can be followed
@@ -25,10 +27,10 @@ interface BookingPanelProps {
 }
 
 // day, then time, then review with a topic, then confirm, then result
-export function BookingPanel({ mentor, slots, onBook, blocked, sessionsHref, now }: BookingPanelProps) {
+export function BookingPanel({ mentor, slots, onBook, onPayWithPayhere, blocked, sessionsHref, now }: BookingPanelProps) {
   const [selected, setSelected] = useState<Slot | null>(null);
   const [topic, setTopic] = useState('');
-  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'failed'>('idle');
+  const [status, setStatus] = useState<'idle' | 'sending' | 'paying' | 'sent' | 'failed'>('idle');
   const [failure, setFailure] = useState<string | null>(null);
   const review = useDisclosure();
 
@@ -41,6 +43,18 @@ export function BookingPanel({ mentor, slots, onBook, blocked, sessionsHref, now
       setSelected(null);
       setTopic('');
       review.close();
+    } catch (error) {
+      setFailure(error instanceof Error ? error.message : null);
+      setStatus('failed');
+    }
+  }
+
+  async function payWithPayhere() {
+    if (!selected || !onPayWithPayhere) return;
+    setStatus('paying');
+    setFailure(null);
+    try {
+      await onPayWithPayhere(selected, topic);
     } catch (error) {
       setFailure(error instanceof Error ? error.message : null);
       setStatus('failed');
@@ -109,6 +123,20 @@ export function BookingPanel({ mentor, slots, onBook, blocked, sessionsHref, now
             />
           </FormField>
         </div>
+        {onPayWithPayhere && mentor.hourlyRate > 0 && selected && (
+          <div className="mt-4">
+            <Button
+              type="button"
+              variant="secondary"
+              className="w-full"
+              disabled={status === 'sending' || status === 'paying'}
+              onClick={payWithPayhere}
+            >
+              <CreditCard className="size-4" aria-hidden />
+              {status === 'paying' ? 'Opening PayHere...' : `Pay ${formatPrice(mentor.hourlyRate)} with PayHere`}
+            </Button>
+          </div>
+        )}
         {status === 'failed' && (
           <p role="alert" className="mt-3 text-sm text-accent">The booking could not be sent. {failure || 'Please try again.'}</p>
         )}
