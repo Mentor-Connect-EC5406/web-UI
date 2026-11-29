@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { Briefcase, CheckCircle2, CreditCard, Handshake, MapPin, UserX } from 'lucide-react';
 import type { Mentor, Role } from '@/types';
 import { Avatar } from '@/components/ui/Avatar';
@@ -24,7 +24,8 @@ import { useCreatePayhereCheckout } from '@/data/payments';
 import { isFeatureOn } from '@/config/features';
 import { paths } from '@/app/paths';
 import { formatPrice } from '@/lib/format';
-import { submitPayhereCheckout } from '@/lib/payhere';
+import { INVITE_SLOT_PARAM } from '@/lib/invitations';
+import { returnToSession, submitPayhereCheckout } from '@/lib/payhere';
 import { useAuthRedirect } from '@/auth/useAuthRedirect';
 
 interface MentorProfilePageProps {
@@ -157,6 +158,7 @@ function MentorshipRequestCard({ mentor }: { mentor: Mentor }) {
 // mentor profile with about tab, reviews tab and booking panel
 export default function MentorProfilePage({ backPath }: MentorProfilePageProps) {
   const { id = '' } = useParams();
+  const invitedSlotId = useSearchParams()[0].get(INVITE_SLOT_PARAM);
   const user = useSession((s) => s.user);
   const mentorQuery = useMentor(id);
   const slots = useMentorSlots(id);
@@ -171,10 +173,10 @@ export default function MentorProfilePage({ backPath }: MentorProfilePageProps) 
     }
     const checkout = await payhere.mutateAsync({
       ...input,
-      returnUrl: `${window.location.origin}${paths.student.sessions}?payment=success`,
+      returnUrl: `${window.location.origin}${paths.student.sessions}`,
       cancelUrl: window.location.href,
     });
-    submitPayhereCheckout(checkout);
+    submitPayhereCheckout(returnToSession(checkout, window.location.origin));
   }
 
   function scrollToBooking() {
@@ -229,6 +231,7 @@ export default function MentorProfilePage({ backPath }: MentorProfilePageProps) 
                       onPayWithPayhere={(slot, topic) => startPayhere({ slotId: slot.id, topic })}
                       blocked={bookingBlocked(user?.role, logIn)}
                       sessionsHref={user?.role === 'STUDENT' ? paths.student.sessions : undefined}
+                      invitedSlotId={invitedSlotId}
                     />
                   )}
                 </AsyncContent>

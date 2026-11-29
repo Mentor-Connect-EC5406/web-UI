@@ -240,7 +240,7 @@ export function useUnsaveMentor() {
   });
 }
 
-export const useMyMentorProfile = () => useQuery({ queryKey: keys.myMentorProfile, queryFn: mentorsApi.mine });
+export const useMyMentorProfile = (enabled = true) => useQuery({ queryKey: keys.myMentorProfile, queryFn: mentorsApi.mine, enabled });
 
 export const useMyVerifications = () => useQuery({ queryKey: keys.myVerifications, queryFn: mentorsApi.myVerifications });
 
