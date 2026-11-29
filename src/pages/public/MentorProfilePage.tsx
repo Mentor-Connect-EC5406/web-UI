@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { Briefcase, CheckCircle2, Handshake, MapPin, UserX } from 'lucide-react';
+import { Briefcase, CheckCircle2, CreditCard, Handshake, MapPin, UserX } from 'lucide-react';
 import type { Mentor, Role } from '@/types';
 import { Avatar } from '@/components/ui/Avatar';
 import { Badge } from '@/components/ui/Badge';
@@ -20,9 +20,11 @@ import { useSession } from '@/auth/session';
 import { useMentor, useMentorReviews, useMentorSlots } from '@/data/mentors';
 import { useRequestMentorship } from '@/data/mentorships';
 import { useBookSession } from '@/data/sessions';
+import { useCreatePayhereCheckout } from '@/data/payments';
 import { isFeatureOn } from '@/config/features';
 import { paths } from '@/app/paths';
 import { formatPrice } from '@/lib/format';
+import { submitPayhereCheckout } from '@/lib/payhere';
 import { useAuthRedirect } from '@/auth/useAuthRedirect';
 
 interface MentorProfilePageProps {
@@ -30,15 +32,38 @@ interface MentorProfilePageProps {
   backPath: string;
 }
 
-function ProfileHeader({ mentor }: { mentor: Mentor }) {
+function ProfileHeader({
+  mentor,
+  canPay,
+  paying,
+  payError,
+  onPayWithPayhere,
+}: {
+  mentor: Mentor;
+  canPay: boolean;
+  paying: boolean;
+  payError: string | null;
+  onPayWithPayhere: () => void;
+}) {
   return (
-    <Card className="mb-6 flex flex-col gap-6 p-6 md:flex-row">
+    <Card className="mb-6 flex flex-col gap-6 p-6 md:flex-row md:items-start">
       <Avatar name={mentor.name} src={mentor.avatarUrl} size="xl" />
       <div className="flex-1">
-        <div className="flex flex-wrap items-center gap-2">
-          <h1 className="text-2xl font-semibold text-ink sm:text-3xl">{mentor.name}</h1>
-          {mentor.isVerified && <VerifiedBadge />}
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center gap-2">
+            <h1 className="text-2xl font-semibold text-ink sm:text-3xl">{mentor.name}</h1>
+            {mentor.isVerified && <VerifiedBadge />}
+          </div>
+          {canPay && mentor.hourlyRate > 0 && (
+            <Button type="button" onClick={onPayWithPayhere} disabled={paying}>
+              <CreditCard className="size-4" aria-hidden />
+              {paying ? 'Opening PayHere...' : `Pay ${formatPrice(mentor.hourlyRate)} with PayHere`}
+            </Button>
+          )}
         </div>
+        {payError && (
+          <p role="alert" className="mt-2 text-sm text-accent">{payError}</p>
+        )}
         {mentor.headline && <p className="mt-1 text-ink">{mentor.headline}</p>}
         <p className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-ink-secondary">
           <span className="flex items-center gap-1.5"><Briefcase className="size-4" aria-hidden /> {mentor.title} · {mentor.organization}</span>
@@ -136,7 +161,25 @@ export default function MentorProfilePage({ backPath }: MentorProfilePageProps) 
   const mentorQuery = useMentor(id);
   const slots = useMentorSlots(id);
   const book = useBookSession();
+  const payhere = useCreatePayhereCheckout();
   const { logIn } = useAuthRedirect();
+
+  async function startPayhere(input: { slotId?: string; topic?: string }) {
+    if (!user) {
+      logIn();
+      return;
+    }
+    const checkout = await payhere.mutateAsync({
+      ...input,
+      returnUrl: `${window.location.origin}${paths.student.sessions}?payment=success`,
+      cancelUrl: window.location.href,
+    });
+    submitPayhereCheckout(checkout);
+  }
+
+  function scrollToBooking() {
+    document.getElementById('book')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
 
   return (
     <AsyncContent query={mentorQuery}>
@@ -150,7 +193,13 @@ export default function MentorProfilePage({ backPath }: MentorProfilePageProps) 
           />
         ) : (
           <div>
-            <ProfileHeader mentor={mentor} />
+            <ProfileHeader
+              mentor={mentor}
+              canPay={!user || user.role === 'STUDENT'}
+              paying={payhere.isPending}
+              payError={payhere.error?.message ?? null}
+              onPayWithPayhere={scrollToBooking}
+            />
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
               <div className="lg:col-span-2">
                 <Tabs defaultValue="about">
@@ -177,6 +226,7 @@ export default function MentorProfilePage({ backPath }: MentorProfilePageProps) 
                       mentor={mentor}
                       slots={slotList}
                       onBook={(slot, topic) => book.mutateAsync({ slotId: slot.id, topic })}
+                      onPayWithPayhere={(slot, topic) => startPayhere({ slotId: slot.id, topic })}
                       blocked={bookingBlocked(user?.role, logIn)}
                       sessionsHref={user?.role === 'STUDENT' ? paths.student.sessions : undefined}
                     />
