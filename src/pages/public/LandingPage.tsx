@@ -8,6 +8,7 @@ import { CrossedMarquee } from '@/components/landing/CrossedMarquee';
 import { Marquee } from '@/components/landing/Marquee';
 import { WordMarquee } from '@/components/landing/WordMarquee';
 import { WhyMentorSection } from '@/components/landing/WhyMentorSection';
+import { WhatYouGetSection } from '@/components/landing/WhatYouGetSection';
 import { ServicesSection } from '@/components/landing/ServicesSection';
 import { useInView } from '@/hooks/useInView';
 import { cn } from '@/lib/cn';
@@ -39,6 +40,8 @@ export default function LandingPage() {
       <CrossedMarquee />
 
       <WhyMentorSection />
+
+      <WhatYouGetSection />
 
       <ServicesSection />
 
