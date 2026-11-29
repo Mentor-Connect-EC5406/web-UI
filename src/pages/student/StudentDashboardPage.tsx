@@ -35,7 +35,8 @@ export default function StudentDashboardPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title={`Welcome back, ${firstName(user?.name ?? 'there')}`}
+        eyebrow="Overview"
+        title={<>Welcome back, <span className="text-coral">{firstName(user?.name ?? 'there')}</span></>}
         description={sessions.data && `You have ${upcoming.length} upcoming ${upcoming.length === 1 ? 'session' : 'sessions'}.`}
         actions={<Button asChild><Link to={paths.student.mentors}>Find a mentor <ArrowRight /></Link></Button>}
       />
@@ -82,7 +83,7 @@ export default function StudentDashboardPage() {
           <Card>
             <CardHeader
               title="Career goals"
-              action={<Button asChild variant="ghost" size="sm"><Link to={paths.student.goals}>Manage</Link></Button>}
+              action={<Button asChild variant="ghost" size="sm" className="text-coral hover:text-coral-deep"><Link to={paths.student.goals}>Manage</Link></Button>}
             />
             <CardBody>
               <AsyncContent query={goals} loading={<ListSkeleton rows={3} rowClassName="h-8" />}>
@@ -110,7 +111,7 @@ export default function StudentDashboardPage() {
           <section aria-labelledby="recommended-mentors">
             <div className="mb-3 flex items-center justify-between">
               <h2 id="recommended-mentors" className="text-lg font-semibold text-ink">Recommended mentors</h2>
-              <Button asChild variant="ghost" size="sm"><Link to={paths.student.mentors}>See all</Link></Button>
+              <Button asChild variant="ghost" size="sm" className="text-coral hover:text-coral-deep"><Link to={paths.student.mentors}>See all</Link></Button>
             </div>
             <Card className="p-4">
               <AsyncContent query={mentors} loading={<ListSkeleton rows={3} rowClassName="h-14" />}>

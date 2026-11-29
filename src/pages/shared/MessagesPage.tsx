@@ -94,6 +94,7 @@ export default function MessagesPage({ emptyHint, contactNoun }: MessagesPagePro
   return (
     <div>
       <PageHeader
+        eyebrow="Inbox"
         title="Messages"
         description={unread === undefined ? 'Your conversations' : unread > 0 ? `${unread} unread ${unread === 1 ? 'message' : 'messages'}` : 'You are all caught up'}
         actions={newMessageButton}

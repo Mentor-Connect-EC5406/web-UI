@@ -107,6 +107,7 @@ export default function SessionsPage({ role }: { role: ViewerRole }) {
   return (
     <div>
       <PageHeader
+        eyebrow="Your calendar"
         title={student ? 'My sessions' : 'Sessions'}
         description={student ? 'Your booked sessions, meeting links and session plans' : 'Requests and sessions with your students'}
         actions={
