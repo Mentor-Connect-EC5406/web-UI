@@ -48,30 +48,30 @@ function ServiceCard({ service, index, isInView }: { service: Service; index: nu
     <div className="relative h-full w-full perspective-1400">
       <div
         className={cn(
-          'relative h-full w-full rounded-2xl preserve-3d transition-transform duration-[1100ms] ease-[cubic-bezier(0.25,1,0.5,1)]',
+          'relative h-full w-full rounded-3xl preserve-3d transition-transform duration-[1100ms] ease-[cubic-bezier(0.25,1,0.5,1)]',
           isInView ? 'rotate-y-0' : 'rotate-y-180'
         )}
         style={{ transitionDelay: `${index * 200}ms` }}
       >
         {/* FRONT FACE: Reveals the correct details when scrolled into view */}
         <div className="h-full w-full backface-hidden">
-          <Card className="flex h-full flex-col justify-between rounded-2xl border border-line/60 bg-white p-7 shadow-xs transition hover:shadow-sm">
+          <Card className="flex h-full flex-col justify-between rounded-3xl border-0 bg-[#0a0a0a] p-7 shadow-xl transition hover:-translate-y-1">
             <div>
               <div className="flex items-start justify-between gap-3">
-                <span className="flex size-12 items-center justify-center rounded-xl border border-[#d9d6d2] bg-[#ecebe9]">
-                  <Icon className="size-6 text-ink" aria-hidden />
+                <span className="flex size-12 items-center justify-center rounded-xl bg-white/10">
+                  <Icon className="size-6 text-white" aria-hidden />
                 </span>
                 {!action && (
-                  <span className="rounded-full border border-line px-2.5 py-0.5 text-xs font-medium text-ink-muted">
+                  <span className="rounded-full border border-white/20 px-2.5 py-0.5 text-xs font-medium text-white/60">
                     Coming soon
                   </span>
                 )}
               </div>
-              <h3 className="mt-5 text-lg font-bold text-ink">{title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-ink-secondary">{summary}</p>
+              <h3 className="mt-5 text-lg font-bold text-white">{title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-white/60">{summary}</p>
               <ul className="mt-5 space-y-2.5">
                 {highlights.map((item) => (
-                  <li key={item} className="flex items-center gap-2 text-sm text-ink">
+                  <li key={item} className="flex items-center gap-2 text-sm text-white/90">
                     <Check className="size-4 shrink-0 text-coral" aria-hidden /> {item}
                   </li>
                 ))}
@@ -81,7 +81,7 @@ function ServiceCard({ service, index, isInView }: { service: Service; index: nu
               <div className="mt-6 pt-2">
                 <Link
                   to={action.to}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-line px-3.5 py-1.5 text-xs font-semibold text-ink transition hover:bg-surface-subtle"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-xs font-semibold text-ink transition hover:bg-neutral-200"
                 >
                   {action.label} <ArrowRight className="size-3.5" />
                 </Link>
@@ -92,15 +92,15 @@ function ServiceCard({ service, index, isInView }: { service: Service; index: nu
 
         {/* BACK FACE: The opposite side initially shown; flips to front on reach */}
         <div className="absolute inset-0 size-full backface-hidden rotate-y-180">
-          <div className="flex h-full w-full flex-col items-center justify-center rounded-2xl border border-line/60 bg-white p-7 text-center shadow-xs">
-            <span className="mb-4 flex size-14 items-center justify-center rounded-2xl border border-[#d9d6d2] bg-[#ecebe9] shadow-xs">
+          <div className="flex h-full w-full flex-col items-center justify-center rounded-3xl bg-[#0a0a0a] p-7 text-center shadow-xl">
+            <span className="mb-4 flex size-14 items-center justify-center rounded-2xl bg-white/10">
               <img src="/brand/mentor-cap-mark.png" alt="" className="size-9 object-contain" />
             </span>
-            <span className="inline-block rounded-full border border-line px-3 py-1 text-xs font-semibold text-ink-muted">
+            <span className="inline-block rounded-full border border-white/20 px-3 py-1 text-xs font-semibold text-white/60">
               {action ? 'Available now' : 'Coming soon'}
             </span>
-            <h4 className="mt-3 text-base font-bold text-ink">MentorConnect</h4>
-            <p className="mt-1 text-xs text-ink-secondary">{title}</p>
+            <h4 className="mt-3 text-base font-bold text-white">MentorConnect</h4>
+            <p className="mt-1 text-xs text-white/60">{title}</p>
           </div>
         </div>
       </div>

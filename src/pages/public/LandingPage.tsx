@@ -5,6 +5,7 @@ import { HeroSection } from '@/components/landing/HeroSection';
 import { LandingSection } from '@/components/landing/LandingSection';
 import { MentorSearchSection } from '@/components/landing/MentorSearchSection';
 import { Marquee } from '@/components/landing/Marquee';
+import { WordMarquee } from '@/components/landing/WordMarquee';
 import { ServicesSection } from '@/components/landing/ServicesSection';
 import { useInView } from '@/hooks/useInView';
 import { cn } from '@/lib/cn';
@@ -37,38 +38,44 @@ export default function LandingPage() {
 
       <ServicesSection />
 
+      <WordMarquee />
+
       <MentorSearchSection />
 
       <LandingSection id="how-it-works" eyebrow="How it works" title="How it works" subtitle="Three steps to your next mentoring session" muted>
         <div ref={stepsRef}>
-          <ol className="grid grid-cols-1 gap-8 md:grid-cols-3">
+          <ol className="relative grid grid-cols-1 gap-10 md:grid-cols-3 md:gap-8">
+            {/* dotted line that draws itself across from step 1 to step 3 */}
+            <div
+              aria-hidden
+              className={cn(
+                'absolute top-7 left-[16.6%] hidden h-0 w-[66.8%] origin-left border-t-2 border-dashed border-coral/60 transition-transform duration-[1600ms] ease-out md:block',
+                stepsInView ? 'scale-x-100' : 'scale-x-0'
+              )}
+              style={{ transitionDelay: '300ms' }}
+            />
             {STEPS.map((step, i) => (
-              <li key={step.title} className="text-center">
-                {/* 3D opposite flip transition applied ONLY to the step number parts */}
-                <div className="relative inline-block perspective-1400">
-                  <div
-                    className={cn(
-                      'relative preserve-3d transition-transform duration-[1100ms] ease-[cubic-bezier(0.25,1,0.5,1)]',
-                      stepsInView ? 'rotate-y-0' : 'rotate-y-180'
-                    )}
-                    style={{ transitionDelay: `${i * 180}ms` }}
-                  >
-                    {/* FRONT FACE: Revealed when scrolled into view */}
-                    <div className="backface-hidden">
-                      <p className="text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">Step {i + 1}</p>
-                    </div>
-
-                    {/* BACK FACE: The opposite side initially shown; flips to front on reach */}
-                    <div className="absolute inset-0 flex items-center justify-center backface-hidden rotate-y-180">
-                      <p className="text-2xl font-extrabold tracking-tight text-ink-muted/50 sm:text-3xl select-none">
-                        Step {i + 1}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                <h3 className="mt-2 text-lg font-bold text-ink">{step.title}</h3>
-                <p className="mt-2 text-sm text-ink-secondary">{step.text}</p>
+              <li
+                key={step.title}
+                className={cn(
+                  'relative text-center transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]',
+                  stepsInView ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
+                )}
+                style={{ transitionDelay: `${i * 300}ms` }}
+              >
+                <span
+                  className={cn(
+                    'relative mx-auto flex size-14 items-center justify-center rounded-full bg-ink font-display text-2xl font-bold text-white shadow-lg transition-transform duration-700 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:scale-110',
+                    stepsInView ? 'scale-100' : 'scale-0'
+                  )}
+                  style={{ transitionDelay: `${i * 300 + 150}ms` }}
+                >
+                  {i + 1}
+                  <span aria-hidden className="absolute inset-0 -z-10 animate-ping rounded-full bg-coral/30 [animation-duration:2.5s]" />
+                </span>
+                <p className="mt-4 font-hand text-xl text-coral">Step {i + 1}</p>
+                <h3 className="mt-1 text-lg font-bold text-ink">{step.title}</h3>
+                <p className="mx-auto mt-2 max-w-xs text-sm text-ink-secondary">{step.text}</p>
               </li>
             ))}
           </ol>
