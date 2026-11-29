@@ -38,7 +38,7 @@ export function MentorSearchSection() {
               <div
                 key={field}
                 className={cn(
-                  'flex items-center justify-center rounded-full border border-gray-200/80 bg-[#f0f2f5]/50 px-3.5 py-2.5 text-center text-xs font-semibold text-ink shadow-2xs backdrop-blur-xs transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] sm:text-sm select-none',
+                  'flex items-center justify-center rounded-full border border-gray-200/80 bg-[#ecebe9]/50 px-3.5 py-2.5 text-center text-xs font-semibold text-ink shadow-2xs backdrop-blur-xs transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] sm:text-sm select-none',
                   isInView ? 'translate-x-0 translate-y-0 scale-100 opacity-100' : initialTransform
                 )}
                 style={{

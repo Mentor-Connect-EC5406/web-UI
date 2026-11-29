@@ -32,7 +32,7 @@ export function RoleChoice({ value, onChange }: RoleChoiceProps) {
             )}
           >
             <span className={cn('flex size-12 items-center justify-center rounded-full', selected ? 'bg-brand' : 'bg-surface-muted')}>
-              <Icon className="size-6 text-ink" aria-hidden />
+              <Icon className={cn("size-6", selected ? "text-white" : "text-ink")} aria-hidden />
             </span>
             <span>
               <span className="block font-semibold text-ink">{title}</span>

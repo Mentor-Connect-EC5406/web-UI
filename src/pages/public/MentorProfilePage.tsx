@@ -48,7 +48,7 @@ function ProfileHeader({ mentor }: { mentor: Mentor }) {
         <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
 
           <span className="text-ink-secondary">{mentor.experienceYears} years experience</span>
-          <span className="font-semibold text-ink">{formatPrice(mentor.hourlyRate)} / hr</span>
+          <span className="font-display font-semibold text-ink">{formatPrice(mentor.hourlyRate)} / hr</span>
         </div>
         <div className="mt-3 flex flex-wrap gap-1.5">
           <Badge tone="info">{mentor.industry}</Badge>

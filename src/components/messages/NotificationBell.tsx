@@ -107,7 +107,7 @@ export function NotificationBell(props: NotificationBellProps) {
       >
         <Bell />
         {unread > 0 && (
-          <span aria-hidden className="absolute top-1 right-1 flex min-w-4 items-center justify-center rounded-full bg-brand px-1 text-[10px] leading-4 font-semibold text-ink">
+          <span aria-hidden className="absolute top-1 right-1 flex min-w-4 items-center justify-center rounded-full bg-brand px-1 text-[10px] leading-4 font-semibold text-white">
             {unread > 9 ? '9+' : unread}
           </span>
         )}

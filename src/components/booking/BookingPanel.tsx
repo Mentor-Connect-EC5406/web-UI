@@ -71,7 +71,7 @@ export function BookingPanel({ mentor, slots, onBook, blocked, sessionsHref, now
 
         <div className="mt-4 flex justify-between border-t border-line pt-4 text-sm">
           <span className="text-ink-secondary">Session ({sessionLengthLabel()})</span>
-          <span className="font-semibold text-ink">{formatPrice(mentor.hourlyRate)}</span>
+          <span className="font-display font-semibold text-ink">{formatPrice(mentor.hourlyRate)}</span>
         </div>
 
         {blocked ?? (

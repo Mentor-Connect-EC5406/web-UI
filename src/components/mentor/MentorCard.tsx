@@ -105,7 +105,7 @@ export function MentorCard({ mentor, profilePath, saved = false, savePending, on
 
       <div className="mt-4 flex items-center justify-between text-sm">
         <span className="text-ink-secondary">{mentor.experienceYears} years experience</span>
-        <span className="font-semibold text-ink">{formatPrice(mentor.hourlyRate)} / hr</span>
+        <span className="font-display font-semibold text-ink">{formatPrice(mentor.hourlyRate)} / hr</span>
       </div>
 
       <div className="mt-4 flex gap-2">
