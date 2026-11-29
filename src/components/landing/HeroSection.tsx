@@ -1,61 +1,134 @@
-import { ArrowDown, Briefcase, GraduationCap, type LucideIcon } from 'lucide-react';
+import { Check } from 'lucide-react';
 import { cn } from '@/lib/cn';
 import { useInView } from '@/hooks/useInView';
 
-const JOURNEY: { icon?: LucideIcon; title: string; text: string }[] = [
-  { icon: GraduationCap, title: 'University', text: 'Lectures, projects and exams' },
-  { title: 'MentorConnect', text: 'Guidance from professionals who made the same move' },
-  { icon: Briefcase, title: 'Industry', text: 'Real teams, real deadlines, real expectations' },
-];
+const glass = 'border border-white/10 bg-white/[0.06] backdrop-blur-md';
 
-/** The campus-to-career path, with MentorConnect as the bridge in the middle, on a dark panel */
-function GapBridge() {
-  const { ref, isInView } = useInView({ threshold: 0.25 });
+function MentorCard() {
   return (
-    <div ref={ref} className="mx-auto w-full max-w-4xl rounded-[2rem] bg-ink p-6 shadow-xl sm:p-10">
-      <ol aria-label="From university to industry" className="mx-auto w-full max-w-md space-y-3 text-left">
-        {JOURNEY.map((step, i) => (
-          <li
-            key={step.title}
-            className={cn(
-              'transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]',
-              isInView ? 'translate-y-0 opacity-100' : '-translate-y-6 opacity-0',
-            )}
-            style={{ transitionDelay: `${i * 350}ms` }}
-          >
-            <div
-              className={cn(
-                'flex items-center gap-4 rounded-2xl border border-white/10 bg-white/10 p-4 backdrop-blur-sm transition duration-300 hover:-translate-y-0.5 hover:border-coral/50 hover:bg-white/15',
-                i === 1 && 'animate-bridge-glow',
-              )}
-            >
-              <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-white/10">
-                {step.icon ? (
-                  <step.icon className="size-6 text-white/80" aria-hidden />
-                ) : (
-                  <img src="/brand/mentor-cap-mark.png" alt="MentorConnect" className="size-8.5 object-contain" />
-                )}
-              </span>
-              <div>
-                <span className="block font-display font-bold text-white">{step.title}</span>
-                <span className="block text-sm text-white/60">{step.text}</span>
-              </div>
-            </div>
-            {i < JOURNEY.length - 1 && (
-              <div
-                className={cn('flex justify-center py-1.5 transition-opacity duration-500', isInView ? 'opacity-100' : 'opacity-0')}
-                style={{ transitionDelay: `${i * 350 + 500}ms` }}
-              >
-                <ArrowDown
-                  className="size-5.5 animate-arrow-flow stroke-[2.5] text-coral"
-                  style={{ animationDelay: `${i * 300}ms` }}
-                  aria-hidden
-                />
-              </div>
-            )}
-          </li>
+    <div className={cn('w-72 -rotate-3 rounded-2xl p-4 text-left shadow-2xl', glass, 'bg-neutral-900/80')}>
+      <div className="flex items-center gap-3">
+        <span className="flex size-11 items-center justify-center rounded-full bg-gradient-to-br from-orange-500 to-amber-600 text-sm font-bold text-white">NP</span>
+        <div>
+          <p className="font-display font-bold text-white">Nadee Perera</p>
+          <p className="text-xs text-white/50">Senior Engineer &middot; 8 yrs</p>
+        </div>
+      </div>
+      <div className="mt-3 flex flex-wrap gap-1.5">
+        {['CV review', 'Mock interviews', 'React'].map((t) => (
+          <span key={t} className="rounded-full bg-white/10 px-2.5 py-1 text-xs text-white/80">{t}</span>
         ))}
-      </ol>
+      </div>
+      <div className="mt-3 flex items-center justify-between border-t border-white/10 pt-3 text-xs">
+        <span className="text-white/50">Mentor profile</span>
+        <span className="font-semibold text-coral">45 min &middot; video</span>
+      </div>
+    </div>
+  );
+}
+
+function SlotCard() {
+  const days = [
+    { day: 'Tue 21 Oct', slots: ['17:45', '18:30', '19:15'] },
+    { day: 'Thu 23 Oct', slots: ['18:30', '19:15'] },
+  ];
+  return (
+    <div className={cn('w-72 rotate-2 rounded-2xl p-4 text-left shadow-2xl', glass, 'bg-neutral-900/80')}>
+      <p className="text-xs text-white/50">Pick a time &middot; your timezone</p>
+      {days.map((d) => (
+        <div key={d.day} className="mt-3">
+          <p className="text-sm font-semibold text-white">{d.day}</p>
+          <div className="mt-1.5 flex gap-2">
+            {d.slots.map((t) => (
+              <span
+                key={t}
+                className={cn(
+                  'rounded-full border px-3 py-1 text-xs',
+                  d.day === 'Tue 21 Oct' && t === '18:30'
+                    ? 'border-coral bg-coral font-semibold text-white shadow-lg shadow-coral/40'
+                    : 'border-white/15 text-white/70',
+                )}
+              >
+                {t}
+              </span>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function ConfirmedCard() {
+  return (
+    <div className={cn('flex items-center gap-4 rounded-2xl p-3 pr-4 text-left', glass)}>
+      <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-emerald-500/25 text-emerald-300">
+        <Check className="size-5" aria-hidden />
+      </span>
+      <div className="min-w-0">
+        <p className="font-display font-bold text-white">Session confirmed</p>
+        <p className="text-xs text-white/50">Tue 21 Oct &middot; 18:30&ndash;19:15 &middot; Interview prep</p>
+      </div>
+      <span className="shrink-0 rounded-full bg-white px-4 py-2 text-xs font-semibold text-ink">Join meeting</span>
+    </div>
+  );
+}
+
+function Chips() {
+  const chips = ['Your first mock interview', 'CV feedback ready', '30-day plan shared'];
+  return (
+    <div className="flex flex-col items-end gap-2.5">
+      {chips.map((c, i) => (
+        <span
+          key={c}
+          className={cn(
+            'inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm',
+            i === 0 ? 'bg-white font-medium text-ink' : cn(glass, 'text-white/90'),
+          )}
+        >
+          {i === 0 && <span className="size-2.5 rounded-full bg-coral ring-4 ring-coral/25" aria-hidden />}
+          {c}
+        </span>
+      ))}
+    </div>
+  );
+}
+
+/** Dark showcase panel with floating product cards over a warm glow, shows what a booking looks like */
+function ShowcasePanel() {
+  const { ref, isInView } = useInView({ threshold: 0.2 });
+  const reveal = cn(
+    'transition-all duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)]',
+    isInView ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0',
+  );
+
+  return (
+    <div
+      ref={ref}
+      className="relative mx-auto flex w-full max-w-6xl flex-col items-center gap-6 overflow-hidden rounded-[2rem] bg-[#050505] p-6 shadow-2xl sm:p-10 lg:block lg:h-[520px] lg:p-0"
+    >
+      {/* warm glow rising from the bottom, like a horizon */}
+      <div aria-hidden className="pointer-events-none absolute inset-x-[-20%] bottom-[-55%] h-[90%] rounded-[50%] bg-gradient-to-b from-[#9a3a22] to-[#3a140c] opacity-90 blur-[2px]" />
+      <div aria-hidden className="pointer-events-none absolute inset-x-[-10%] bottom-[-62%] h-[85%] rounded-[50%] bg-gradient-to-b from-[#c4502e]/50 to-transparent" />
+
+      <div className={cn('relative lg:absolute lg:top-12 lg:left-12', reveal)} style={{ transitionDelay: '0ms' }}>
+        <div className="animate-float-a">
+          <MentorCard />
+        </div>
+      </div>
+      <div className={cn('relative lg:absolute lg:top-12 lg:right-12', reveal)} style={{ transitionDelay: '200ms' }}>
+        <div className="animate-float-b">
+          <SlotCard />
+        </div>
+      </div>
+      <div className={cn('relative w-full max-w-md lg:absolute lg:bottom-12 lg:left-1/2 lg:-translate-x-1/2', reveal)} style={{ transitionDelay: '400ms' }}>
+        <ConfirmedCard />
+      </div>
+      <div className={cn('relative lg:absolute lg:right-12 lg:bottom-12', reveal)} style={{ transitionDelay: '600ms' }}>
+        <div className="animate-float-b">
+          <Chips />
+        </div>
+      </div>
     </div>
   );
 }
@@ -108,7 +181,7 @@ export function HeroSection({ onLogIn, onGetStarted }: HeroSectionProps) {
         </div>
 
         <div className="mt-14 w-full">
-          <GapBridge />
+          <ShowcasePanel />
         </div>
       </div>
     </section>

@@ -35,7 +35,7 @@ export default function LandingPage() {
     <>
       <HeroSection onLogIn={logIn} onGetStarted={() => signUp()} />
 
-      <Marquee />
+      <CrossedMarquee />
 
       <ServicesSection />
 
@@ -86,7 +86,7 @@ export default function LandingPage() {
       {/* White gap separating the two gray sections */}
       <div className="h-14 sm:h-20 lg:h-24 bg-white" aria-hidden="true" />
 
-      <CrossedMarquee />
+      <Marquee />
 
       <section id="mentor" className="bg-[#ecebe9] pt-10 pb-12 sm:pt-16 sm:pb-20 lg:pt-20 lg:pb-24 scroll-mt-16">
         <div className="mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">

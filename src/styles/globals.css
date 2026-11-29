@@ -231,3 +231,22 @@
 .animate-marquee-right {
   animation: marqueeRight linear infinite;
 }
+
+/* Showcase panel: product cards drift gently */
+@keyframes floatA {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-float-a {
+  animation: floatA 6s ease-in-out infinite;
+}
+
+.animate-float-b {
+  animation: floatA 7.5s ease-in-out 1s infinite;
+}
